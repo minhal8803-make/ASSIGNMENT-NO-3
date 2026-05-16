@@ -80,3 +80,79 @@ public:
 
         cout << "  [!] Student with Roll# " << rollNo << " not found.\n";
     }
+    void displayList() {
+        if (head == nullptr) {
+            cout << "  [!] Waiting list is empty.\n";
+            return;
+        }
+
+        cout << "  +--------+----------------------+\n";
+        cout << "  | Roll # |  Name                |\n";
+        cout << "  +--------+----------------------+\n";
+
+        Node* temp = head;
+        while (temp != nullptr) {
+            cout << "  | " << temp->rollNo;
+            cout << string(7 - to_string(temp->rollNo).length(), ' ');
+            cout << "| " << temp->name;
+            cout << string(21 - temp->name.length(), ' ') << "|\n";
+            temp = temp->next;
+        }
+
+        cout << "  +--------+----------------------+\n";
+    }
+
+    void countStudents() {
+        int count = 0;
+        Node* temp = head;
+        while (temp != nullptr) {
+            count++;
+            temp = temp->next;
+        }
+        cout << "  [#] Total students in waiting list: " << count << "\n";
+    }
+
+    ~WaitingList() {
+        Node* temp = head;
+        while (temp != nullptr) {
+            Node* next = temp->next;
+            delete temp;
+            temp = next;
+        }
+    }
+};
+
+void section(const string& title) {
+    cout << "\n======================================\n";
+    cout << "  " << title << "\n";
+    cout << "======================================\n";
+}
+
+int main() {
+    WaitingList wl;
+
+    section("STEP 1: Inserting Students");
+    wl.insertAtEnd(101, "Ali Hassan");
+    wl.insertAtEnd(102, "Sara Khan");
+    wl.insertAtEnd(103, "Bilal Ahmed");
+    wl.insertAtEnd(104, "Fatima Malik");
+    wl.insertAtEnd(105, "Usman Tariq");
+
+    section("STEP 2: Complete Waiting List");
+    wl.displayList();
+
+    section("STEP 3: Search for Roll# 103");
+    wl.searchStudent(103);
+
+    section("STEP 4: Delete Roll# 102 (Sara Khan)");
+    wl.deleteByRollNo(102);
+
+    section("STEP 5: Updated Waiting List");
+    wl.displayList();
+
+    section("STEP 6: Count Remaining Students");
+    wl.countStudents();
+
+    cout << "\n";
+    return 0;
+}
